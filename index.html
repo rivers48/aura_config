@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f6">
+  <title>СберБум 2.0 — конфигуратор</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <div class="crumbs"><a href="#">Главная</a><span>›</span><a href="#">Умные колонки</a><span>›</span><span>СберБум 2.0</span></div>
+    <section class="product">
+      <div class="gallery">
+        <div class="gallery-main"><span class="badge">Хит</span><canvas id="product-canvas" width="1500" height="2000" role="img" aria-label="СберБум 2.0, тёмно-серая ткань"></canvas></div>
+        <div class="thumbs" aria-label="Фотографии товара"><button class="thumb selected"><img id="thumb-image" src="assets/dark-gray-heart.webp" alt="Выбранный цвет"></button><button class="thumb ghost" aria-label="Другой ракурс">◌</button><button class="thumb ghost" aria-label="Другой ракурс">▷</button></div>
+      </div>
+      <div class="details">
+        <div class="eyebrow">УМНАЯ КОЛОНКА · 50 ВТ</div>
+        <h1>Интеллектуальная колонка<br>СберБум 2.0</h1>
+        <p class="intro">Мощный звук, умный дом и ГигаЧат в одной колонке. Настройте внешний вид под себя.</p>
+        <div class="rating"><span>★★★★★</span><b>4,9</b><a href="#reviews">128 отзывов</a></div>
+        <div class="divider"></div>
+        <section class="config" aria-labelledby="fabric-title">
+          <div class="section-label"><div><span class="step">01</span><h2 id="fabric-title">Цвет ткани</h2></div><span id="chosen-color" class="chosen-color">Тёмно-серый</span></div>
+          <p class="hint">Выберите оттенок корпуса</p>
+          <div class="swatches" role="radiogroup" aria-label="Цвет ткани">
+            <button class="swatch" role="radio" aria-checked="false" data-fabric="light" data-color="Светлый" data-image="assets/fabric-light-v2.webp" data-thumb="assets/beige-heart.webp" aria-label="Светлый"><span class="dot beige"></span><span>Светлый</span></button>
+            <button class="swatch" role="radio" aria-checked="false" data-fabric="sand" data-color="Песочный" data-image="assets/fabric-sand-v2.webp" data-thumb="assets/fabric-sand-v2.webp" aria-label="Песочный"><span class="dot sand"></span><span>Песочный</span></button>
+            <button class="swatch" role="radio" aria-checked="false" data-fabric="blue" data-color="Синий" data-image="assets/fabric-blue-v2.webp" data-thumb="assets/blue-heart.webp" aria-label="Синий"><span class="dot blue"></span><span>Синий</span></button>
+            <button class="swatch" role="radio" aria-checked="false" data-fabric="green" data-color="Зелёный" data-image="assets/fabric-green-v2.webp" data-thumb="assets/green-heart.webp" aria-label="Зелёный"><span class="dot green"></span><span>Зелёный</span></button>
+            <button class="swatch selected" role="radio" aria-checked="true" data-fabric="dark" data-color="Тёмно-серый" data-image="assets/fabric-dark-gray-v2.webp" data-thumb="assets/dark-gray-heart.webp" aria-label="Тёмно-серый"><span class="dot charcoal"></span><span>Тёмно-серый</span></button>
+          </div>
+        </section>
+        <section class="config material-config" aria-labelledby="material-title">
+          <div class="section-label"><div><span class="step">02</span><h2 id="material-title">Материал основания и крышки</h2></div><span id="chosen-material" class="chosen-color">Пластик</span></div>
+          <p class="hint">Основание и верхняя крышка меняются вместе</p>
+          <div class="material-options" role="radiogroup" aria-label="Материал основания и крышки">
+            <button class="material-option selected" role="radio" aria-checked="true" data-material="plastic"><span>Пластик</span></button>
+            <button class="material-option" role="radio" aria-checked="false" data-material="metal"><span>Металл</span></button>
+          </div>
+        </section>
+        <section class="config plastic-config" aria-labelledby="plastic-title">
+          <div class="section-label"><div><span class="step">03</span><h2 id="plastic-title">Цвет пластика</h2></div><span class="chosen-color" id="plastic-label">Графитовый</span></div>
+          <p class="hint">Основание и верхняя крышка меняются вместе</p>
+          <div class="swatches plastic-swatches" role="radiogroup" aria-label="Цвет пластика">
+            <button class="plastic-swatch selected" role="radio" aria-checked="true" data-color="Графитовый" data-image="assets/plastic-graphite-v2.png" aria-label="Графитовый"><span class="dot charcoal"></span><span>Графитовый</span></button>
+            <button class="plastic-swatch" role="radio" aria-checked="false" data-color="Светлый" data-image="assets/plastic-light-v2.png" aria-label="Светлый"><span class="dot beige"></span><span>Светлый</span></button>
+            <button class="plastic-swatch" role="radio" aria-checked="false" data-color="Зелёный" data-image="assets/plastic-green-v2.png" aria-label="Зелёный"><span class="dot forest"></span><span>Зелёный</span></button>
+            <button class="plastic-swatch" role="radio" aria-checked="false" data-color="Синий" data-image="assets/plastic-blue-v2.png" aria-label="Синий"><span class="dot blue"></span><span>Синий</span></button>
+          </div>
+        </section>
+        <div class="summary">
+          <div class="summary-head"><span>Ваша конфигурация</span><span class="checkmark">✓</span></div>
+          <div class="summary-row"><span>СберБум 2.0</span><b id="summary-color">Тёмно-серый</b></div>
+          <div class="summary-row"><span>Материал основания и крышки</span><b id="summary-material">Пластик</b></div>
+          <div class="summary-row" id="plastic-summary-row"><span>Цвет пластика</span><b id="summary-plastic">Графитовый</b></div>
+          <div class="summary-row muted" id="color-charge-row"><span>Настройка цвета</span><b>0 ₽</b></div>
+          <div class="summary-row muted" id="metal-charge-row" hidden><span>Металлические детали</span><b>15 000 ₽</b></div>
+          <div class="summary-total"><span>Итого</span><strong id="summary-total-price">19 990 ₽</strong></div>
+        </div>
+        <div class="price-line"><strong id="current-price">19 990 ₽</strong><del id="compare-price">21 990 ₽</del><span class="discount" id="discount">−9%</span></div>
+        <button class="buy" type="button">Добавить в корзину <span>→</span></button>
+        <p class="delivery"><span>✓</span> Доставка от 1 дня · Бесплатно от 5 000 ₽</p>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
