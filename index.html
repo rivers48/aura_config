@@ -12,8 +12,7 @@
     <div class="crumbs"><a href="#">Главная</a><span>›</span><a href="#">Умные колонки</a><span>›</span><span>СберБум 2.0</span></div>
     <section class="product">
       <div class="gallery">
-        <div class="gallery-main"><span class="badge">Хит</span><canvas id="product-canvas" width="1500" height="2000" role="img" aria-label="СберБум 2.0, тёмно-серая ткань"></canvas></div>
-        <div class="thumbs" aria-label="Фотографии товара"><button class="thumb selected"><img id="thumb-image" src="assets/dark-gray-heart.webp" alt="Выбранный цвет"></button><button class="thumb ghost" aria-label="Другой ракурс">◌</button><button class="thumb ghost" aria-label="Другой ракурс">▷</button></div>
+        <div class="gallery-main"><span class="badge">Хит</span><canvas id="product-canvas" width="1500" height="2000" role="img" aria-label="Выберите цвет ткани"></canvas></div>
       </div>
       <div class="details">
         <div class="eyebrow">УМНАЯ КОЛОНКА · 50 ВТ</div>
@@ -21,47 +20,81 @@
         <p class="intro">Мощный звук, умный дом и ГигаЧат в одной колонке. Настройте внешний вид под себя.</p>
         <div class="rating"><span>★★★★★</span><b>4,9</b><a href="#reviews">128 отзывов</a></div>
         <div class="divider"></div>
-        <section class="config" aria-labelledby="fabric-title">
-          <div class="section-label"><div><span class="step">01</span><h2 id="fabric-title">Цвет ткани</h2></div><span id="chosen-color" class="chosen-color">Тёмно-серый</span></div>
-          <p class="hint">Выберите оттенок корпуса</p>
+        <div class="config-steps">
+        <section class="config step-config" id="step-fabric" aria-labelledby="fabric-title">
+          <div class="section-label"><div><span class="step">01</span><h2 id="fabric-title">Выберите базовый цвет ткани</h2></div><span id="chosen-color" class="chosen-color">Выберите цвет</span></div>
+            <p class="hint">Пять вариантов ткани · без доплаты</p>
           <div class="swatches" role="radiogroup" aria-label="Цвет ткани">
             <button class="swatch" role="radio" aria-checked="false" data-fabric="light" data-color="Светлый" data-image="assets/fabric-light-v2.webp" data-thumb="assets/beige-heart.webp" aria-label="Светлый"><span class="dot beige"></span><span>Светлый</span></button>
             <button class="swatch" role="radio" aria-checked="false" data-fabric="sand" data-color="Песочный" data-image="assets/fabric-sand-v2.webp" data-thumb="assets/fabric-sand-v2.webp" aria-label="Песочный"><span class="dot sand"></span><span>Песочный</span></button>
             <button class="swatch" role="radio" aria-checked="false" data-fabric="blue" data-color="Синий" data-image="assets/fabric-blue-v2.webp" data-thumb="assets/blue-heart.webp" aria-label="Синий"><span class="dot blue"></span><span>Синий</span></button>
             <button class="swatch" role="radio" aria-checked="false" data-fabric="green" data-color="Зелёный" data-image="assets/fabric-green-v2.webp" data-thumb="assets/green-heart.webp" aria-label="Зелёный"><span class="dot green"></span><span>Зелёный</span></button>
-            <button class="swatch selected" role="radio" aria-checked="true" data-fabric="dark" data-color="Тёмно-серый" data-image="assets/fabric-dark-gray-v2.webp" data-thumb="assets/dark-gray-heart.webp" aria-label="Тёмно-серый"><span class="dot charcoal"></span><span>Тёмно-серый</span></button>
+            <button class="swatch" role="radio" aria-checked="false" data-fabric="dark" data-color="Тёмно-серый" data-image="assets/fabric-dark-gray-v2.webp" data-thumb="assets/dark-gray-heart.webp" aria-label="Тёмно-серый"><span class="dot charcoal"></span><span>Тёмно-серый</span></button>
           </div>
         </section>
-        <section class="config material-config" aria-labelledby="material-title">
-          <div class="section-label"><div><span class="step">02</span><h2 id="material-title">Материал основания и крышки</h2></div><span id="chosen-material" class="chosen-color">Пластик</span></div>
-          <p class="hint">Основание и верхняя крышка меняются вместе</p>
-          <div class="material-options" role="radiogroup" aria-label="Материал основания и крышки">
-            <button class="material-option selected" role="radio" aria-checked="true" data-material="plastic"><span>Пластик</span></button>
-            <button class="material-option" role="radio" aria-checked="false" data-material="metal"><span>Металл</span></button>
+        <section class="config material-config step-config" id="step-material" aria-labelledby="material-title" hidden>
+          <div class="section-label"><div><span class="step">02</span><h2 id="material-title">Материал основания и верхнего диффузора</h2></div><span id="chosen-material" class="chosen-color">Выберите материал</span></div>
+          <p class="hint">Материал основания и верхнего диффузора можно выбрать только вместе</p>
+          <div class="material-options" role="radiogroup" aria-label="Материал основания и верхнего диффузора">
+            <button class="material-option" role="radio" aria-checked="false" data-material="plastic"><span>Пластик</span><small>Без доплаты</small></button>
+            <button class="material-option" role="radio" aria-checked="false" data-material="metal"><span>Цинковый сплав</span><small>+5 000 ₽</small></button>
+          </div>
+          <div class="plastic-color-picker" id="plastic-color-picker" hidden>
+            <div class="plastic-color-heading"><strong>Цвет пластика</strong><span id="plastic-label" class="chosen-color">Выберите цвет</span></div>
+            <p class="hint">Основание и верхний диффузор меняются вместе · два универсальных оттенка</p>
+            <div class="swatches plastic-swatches" role="radiogroup" aria-label="Цвет пластика">
+              <button class="plastic-swatch" role="radio" aria-checked="false" data-color="Бронзовый" data-image="assets/plastic-bronze-v2.png" aria-label="Бронзовый"><span class="dot plastic-bronze"></span><span>Бронзовый</span></button>
+              <button class="plastic-swatch" role="radio" aria-checked="false" data-color="Сланцевый" data-image="assets/plastic-slate-v2.png" aria-label="Сланцевый"><span class="dot plastic-slate"></span><span>Сланцевый</span></button>
+            </div>
           </div>
         </section>
-        <section class="config plastic-config" aria-labelledby="plastic-title">
-          <div class="section-label"><div><span class="step">03</span><h2 id="plastic-title">Цвет пластика</h2></div><span class="chosen-color" id="plastic-label">Графитовый</span></div>
-          <p class="hint">Основание и верхняя крышка меняются вместе</p>
-          <div class="swatches plastic-swatches" role="radiogroup" aria-label="Цвет пластика">
-            <button class="plastic-swatch selected" role="radio" aria-checked="true" data-color="Графитовый" data-image="assets/plastic-graphite-v2.png" aria-label="Графитовый"><span class="dot charcoal"></span><span>Графитовый</span></button>
-            <button class="plastic-swatch" role="radio" aria-checked="false" data-color="Светлый" data-image="assets/plastic-light-v2.png" aria-label="Светлый"><span class="dot beige"></span><span>Светлый</span></button>
-            <button class="plastic-swatch" role="radio" aria-checked="false" data-color="Зелёный" data-image="assets/plastic-green-v2.png" aria-label="Зелёный"><span class="dot forest"></span><span>Зелёный</span></button>
-            <button class="plastic-swatch" role="radio" aria-checked="false" data-color="Синий" data-image="assets/plastic-blue-v2.png" aria-label="Синий"><span class="dot blue"></span><span>Синий</span></button>
+        <section class="config step-config gift-config" id="step-gift" aria-labelledby="gift-title" hidden>
+          <div class="section-label"><div><span class="step">03</span><h2 id="gift-title">Подарочная упаковка</h2></div><span id="chosen-gift" class="chosen-color">Выберите вариант</span></div>
+          <p class="hint">Премиальная тканевая упаковка для подарка</p>
+          <label class="gift-toggle-card" for="gift-toggle">
+            <input id="gift-toggle" type="checkbox">
+            <span class="gift-check" aria-hidden="true"></span>
+            <span class="gift-toggle-copy"><strong>Премиальная тканевая упаковка</strong><small>+1 000 ₽</small></span>
+            <span class="gift-preview" id="gift-preview" hidden><canvas id="gift-scene" width="3785" height="2129" role="img" aria-label="СберБум 2.0 в фирменной тканевой упаковке"></canvas></span>
+          </label>
+          <button class="continue-step" id="continue-gift" type="button">Продолжить <span>→</span></button>
+        </section>
+        <section class="config step-config greeting-config" id="step-greeting" aria-labelledby="greeting-title" hidden>
+          <div class="section-label"><div><span class="step">04</span><h2 id="greeting-title">Персональное приветствие</h2></div><span id="chosen-greeting" class="chosen-color">Выберите вариант</span></div>
+          <p class="hint">Колонка произнесёт выбранное сообщение при первом включении</p>
+          <div class="choice-cards greeting-choices" role="radiogroup" aria-label="Персональное приветствие">
+            <button class="choice-card" type="button" role="radio" aria-checked="false" data-greeting="no"><span class="choice-title">Без приветствия</span></button>
+            <button class="choice-card" type="button" role="radio" aria-checked="false" data-greeting="yes"><span class="choice-title">Добавить приветствие</span><span class="choice-price">+500 ₽</span></button>
+          </div>
+          <div class="greeting-fields" id="greeting-fields" hidden>
+            <label class="field-label" for="recipient-name">Имя получателя</label>
+            <input id="recipient-name" type="text" maxlength="32" placeholder="Например, Анна" autocomplete="name">
+            <label class="field-label" for="greeting-text">Текст приветствия</label>
+            <textarea id="greeting-text" maxlength="120" rows="3">Добро пожаловать домой! Рада стать частью вашего дня.</textarea>
+            <div class="message-presets" aria-label="Примеры приветствий">
+              <button type="button" data-message="С днём рождения! Пусть каждый день будет наполнен любимой музыкой.">С днём рождения</button>
+              <button type="button" data-message="Добро пожаловать домой! Рада стать частью вашего дня.">Добро пожаловать</button>
+              <button type="button" data-message="Пусть каждый день начинается с хорошей музыки и отличного настроения.">Хорошего дня</button>
+            </div>
+            <p class="greeting-preview" id="greeting-preview">Привет! Добро пожаловать домой! Рада стать частью вашего дня.</p>
           </div>
         </section>
-        <div class="summary">
-          <div class="summary-head"><span>Ваша конфигурация</span><span class="checkmark">✓</span></div>
-          <div class="summary-row"><span>СберБум 2.0</span><b id="summary-color">Тёмно-серый</b></div>
-          <div class="summary-row"><span>Материал основания и крышки</span><b id="summary-material">Пластик</b></div>
-          <div class="summary-row" id="plastic-summary-row"><span>Цвет пластика</span><b id="summary-plastic">Графитовый</b></div>
-          <div class="summary-row muted" id="color-charge-row"><span>Настройка цвета</span><b>0 ₽</b></div>
-          <div class="summary-row muted" id="metal-charge-row" hidden><span>Металлические детали</span><b>15 000 ₽</b></div>
-          <div class="summary-total"><span>Итого</span><strong id="summary-total-price">19 990 ₽</strong></div>
         </div>
-        <div class="price-line"><strong id="current-price">19 990 ₽</strong><del id="compare-price">21 990 ₽</del><span class="discount" id="discount">−9%</span></div>
-        <button class="buy" type="button">Добавить в корзину <span>→</span></button>
-        <p class="delivery"><span>✓</span> Доставка от 1 дня · Бесплатно от 5 000 ₽</p>
+        <div class="checkout-summary">
+        <div class="summary">
+          <div class="summary-head"><span>Стоимость конфигурации</span><span class="checkmark">✓</span></div>
+          <div class="summary-row"><span>СберБум 2.0</span><b id="summary-color">Не выбран</b></div>
+          <div class="summary-row" id="summary-material-row" hidden><span>Основание и верхний диффузор</span><b id="summary-material">Не выбрано</b></div>
+          <div class="summary-row" id="plastic-summary-row" hidden><span>Цвет пластика</span><b id="summary-plastic">Не выбран</b></div>
+          <div class="summary-row" id="gift-summary-row" hidden><span>Подарочная упаковка</span><b id="summary-gift">—</b></div>
+          <div class="summary-row" id="greeting-summary-row" hidden><span>Персональное приветствие</span><b id="summary-greeting">—</b></div>
+          <div class="summary-total"><span>Текущая стоимость</span><strong id="summary-total-price">19 990 ₽</strong></div>
+          <div class="potential-upgrades" id="potential-upgrades">Можно добавить: цинковый сплав +5 000 ₽ · упаковка +1 000 ₽ · приветствие +500 ₽</div>
+          <div class="summary-final" id="summary-final" hidden>Итоговая конфигурация готова · доставка 14 дней</div>
+        </div>
+        <div class="price-line"><strong id="current-price">19 990 ₽</strong><span>Текущая стоимость</span></div>
+        <button class="buy" id="buy-button" type="button" hidden>Конфигурация готова <span>✓</span></button>
+        </div>
       </div>
     </section>
   </main>
