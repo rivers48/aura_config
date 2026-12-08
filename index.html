@@ -48,19 +48,33 @@
             </div>
           </div>
         </section>
+        <section class="config step-config panel-config" id="step-top-panel" aria-labelledby="panel-title" hidden>
+          <div class="section-label"><div><span class="step">03</span><h2 id="panel-title">Верхняя панель</h2></div><span id="chosen-panel" class="chosen-color">Выберите вариант</span></div>
+          <p class="hint">Выберите фактуру верхней панели</p>
+          <div class="choice-cards panel-choices" role="radiogroup" aria-label="Верхняя панель">
+            <button class="choice-card panel-choice" type="button" role="radio" aria-checked="false" data-panel="textured" data-image="assets/top-panel-textured.png">
+              <img src="assets/top-panel-textured.png" alt="">
+              <span class="choice-title">Фактурная</span><span class="choice-price">+1 000 ₽</span>
+            </button>
+            <button class="choice-card panel-choice" type="button" role="radio" aria-checked="false" data-panel="smooth" data-image="assets/top-panel-smooth.png">
+              <img src="assets/top-panel-smooth.png" alt="">
+              <span class="choice-title">Гладкая</span><span class="choice-price">Без доплаты</span>
+            </button>
+          </div>
+        </section>
         <section class="config step-config gift-config" id="step-gift" aria-labelledby="gift-title" hidden>
-          <div class="section-label"><div><span class="step">03</span><h2 id="gift-title">Подарочная упаковка</h2></div><span id="chosen-gift" class="chosen-color">Выберите вариант</span></div>
+          <div class="section-label"><div><span class="step">04</span><h2 id="gift-title">Подарочная упаковка</h2></div><span id="chosen-gift" class="chosen-color">Выберите вариант</span></div>
           <p class="hint">Премиальная тканевая упаковка для подарка</p>
           <label class="gift-toggle-card" for="gift-toggle">
             <input id="gift-toggle" type="checkbox">
             <span class="gift-check" aria-hidden="true"></span>
             <span class="gift-toggle-copy"><strong>Премиальная тканевая упаковка</strong><small>+1 000 ₽</small></span>
-            <span class="gift-preview" id="gift-preview" hidden><canvas id="gift-scene" width="3785" height="2129" role="img" aria-label="СберБум 2.0 в фирменной тканевой упаковке"></canvas></span>
+            <span class="gift-preview" id="gift-preview" hidden><img src="assets/gift-scene.webp" alt="СберБум 2.0 в фирменной тканевой упаковке"></span>
           </label>
           <button class="continue-step" id="continue-gift" type="button">Продолжить <span>→</span></button>
         </section>
         <section class="config step-config greeting-config" id="step-greeting" aria-labelledby="greeting-title" hidden>
-          <div class="section-label"><div><span class="step">04</span><h2 id="greeting-title">Персональное приветствие</h2></div><span id="chosen-greeting" class="chosen-color">Выберите вариант</span></div>
+          <div class="section-label"><div><span class="step">05</span><h2 id="greeting-title">Персональное приветствие</h2></div><span id="chosen-greeting" class="chosen-color">Выберите вариант</span></div>
           <p class="hint">Колонка произнесёт выбранное сообщение при первом включении</p>
           <div class="choice-cards greeting-choices" role="radiogroup" aria-label="Персональное приветствие">
             <button class="choice-card" type="button" role="radio" aria-checked="false" data-greeting="no"><span class="choice-title">Без приветствия</span></button>
@@ -86,6 +100,7 @@
           <div class="summary-row"><span>СберБум 2.0</span><b id="summary-color">Не выбран</b></div>
           <div class="summary-row" id="summary-material-row" hidden><span>Основание и верхний диффузор</span><b id="summary-material">Не выбрано</b></div>
           <div class="summary-row" id="plastic-summary-row" hidden><span>Цвет пластика</span><b id="summary-plastic">Не выбран</b></div>
+          <div class="summary-row" id="panel-summary-row" hidden><span>Верхняя панель</span><b id="summary-panel">Не выбрана</b></div>
           <div class="summary-row" id="gift-summary-row" hidden><span>Подарочная упаковка</span><b id="summary-gift">—</b></div>
           <div class="summary-row" id="greeting-summary-row" hidden><span>Персональное приветствие</span><b id="summary-greeting">—</b></div>
           <div class="summary-total"><span>Текущая стоимость</span><strong id="summary-total-price">19 990 ₽</strong></div>
