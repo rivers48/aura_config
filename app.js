@@ -122,7 +122,7 @@ async function renderProduct() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(fabric, 0, 0, canvas.width, canvas.height);
     ctx.drawImage(plastic, 0, 0, canvas.width, canvas.height);
-    if (panel) ctx.drawImage(panel, 486, 324, 528, 176);
+    if (panel) ctx.drawImage(panel, 486, 324, 528, 200);
     const fabricName = state.fabric?.dataset.color ?? 'не выбранная';
     const materialName = state.material === 'metal' ? 'из цинкового сплава' : 'пластиковые';
     const detailName = state.material === 'metal' ? 'матовая титановая дымка' : state.plastic?.dataset.color ?? 'тёмные';
