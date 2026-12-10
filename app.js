@@ -73,7 +73,7 @@ function updateSummary() {
 
   const giftRow = document.querySelector('#gift-summary-row');
   giftRow.hidden = !state.giftConfirmed;
-  const giftName = state.gift === 'yes' ? 'Премиальная тканевая упаковка' : 'Не добавлена';
+  const giftName = state.gift === 'yes' ? 'Подарочная упаковка' : 'Не добавлена';
   document.querySelector('#chosen-gift').textContent = state.giftConfirmed ? giftName : 'Выберите вариант';
   document.querySelector('#summary-gift').textContent = state.gift === 'yes' ? `${giftName} · 1 000 ₽` : giftName;
 
